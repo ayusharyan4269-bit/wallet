@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "General Sans";
+    --font-mono: "JetBrains Mono";
+    --radius: 1rem;
+
+    --background: 0.99 0 0;
+    --foreground: 0.15 0 0;
+    --card: 1.0 0 0;
+    --card-foreground: 0.15 0 0;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.15 0 0;
+
+    --primary: 0.35 0 0;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.95 0 0;
+    --secondary-foreground: 0.25 0 0;
+    --muted: 0.95 0 0;
+    --muted-foreground: 0.5 0 0;
+
+    --accent: 0.35 0 0;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --warning: 0.72 0.18 80;
+    --warning-foreground: 0.15 0 0;
+
+    --border: 0.9 0 0;
+    --input: 0.9 0 0;
+    --ring: 0.35 0 0;
+
+    --chart-1: 0.65 0.22 40;
+    --chart-2: 0.6 0.12 185;
+    --chart-3: 0.4 0.07 227;
+    --chart-4: 0.83 0.19 84;
+    --chart-5: 0.77 0.19 70;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.15 0 0;
+    --sidebar-primary: 0.35 0 0;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.95 0 0;
+    --sidebar-accent-foreground: 0.25 0 0;
+    --sidebar-border: 0.9 0 0;
+    --sidebar-ring: 0.35 0 0;
+  }
+
+  .dark {
+    --background: 0.08 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.15 0.02 280;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.2 0.02 280;
+    --popover-foreground: 0.95 0 0;
+
+    --primary: 0.65 0.25 280;
+    --primary-foreground: 0.08 0 0;
+
+    --secondary: 0.65 0.22 255;
+    --secondary-foreground: 0.95 0 0;
+    --muted: 0.25 0.02 280;
+    --muted-foreground: 0.65 0 0;
+
+    --accent: 0.68 0.28 180;
+    --accent-foreground: 0.08 0 0;
+
+    --destructive: 0.65 0.25 25;
+    --destructive-foreground: 0.08 0 0;
+
+    --warning: 0.78 0.18 80;
+    --warning-foreground: 0.08 0 0;
+
+    --border: 0.25 0.04 280;
+    --input: 0.22 0.04 280;
+    --ring: 0.68 0.28 180;
+
+    --chart-1: 0.68 0.28 280;
+    --chart-2: 0.65 0.25 255;
+    --chart-3: 0.6 0.2 180;
+    --chart-4: 0.58 0.22 30;
+    --chart-5: 0.7 0.24 200;
+
+    --sidebar: 0.12 0.01 280;
+    --sidebar-foreground: 0.92 0 0;
+    --sidebar-primary: 0.65 0.25 280;
+    --sidebar-primary-foreground: 0.08 0 0;
+    --sidebar-accent: 0.68 0.28 180;
+    --sidebar-accent-foreground: 0.08 0 0;
+    --sidebar-border: 0.22 0.04 280;
+    --sidebar-ring: 0.68 0.28 180;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400 600 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass {
+    backdrop-filter: blur(12px);
+    border-radius: 0.75rem;
+    border: 1px solid oklch(var(--border) / 0.2);
+    background-color: oklch(var(--card) / 0.3);
+  }
+
+  .glass-elevated {
+    backdrop-filter: blur(16px);
+    border-radius: 0.75rem;
+    border: 1px solid oklch(var(--border) / 0.2);
+    background-color: oklch(var(--card) / 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px
+      oklch(var(--accent) / 0.1);
+  }
+
+  .glow-accent {
+    color: oklch(var(--accent));
+    filter: drop-shadow(0 0 8px oklch(var(--accent) / 0.4));
+  }
+
+  .glow-cyan {
+    filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.3));
+  }
+
+  .glow-purple {
+    filter: drop-shadow(0 0 12px rgba(192, 132, 250, 0.3));
+  }
+
+  .neon-border {
+    border: 1px solid oklch(var(--accent) / 0.4);
+    box-shadow: 0 0 16px oklch(var(--accent) / 0.15);
+  }
+
+  .hover-lift {
+    @apply transition-smooth hover:-translate-y-1;
+    &:hover {
+      box-shadow: 0 8px 24px oklch(var(--accent) / 0.2);
+    }
+  }
+
+  .button-glow {
+    @apply px-4 py-2 rounded-lg font-semibold transition-smooth active:scale-95;
+    &:hover {
+      box-shadow: 0 0 20px oklch(var(--accent) / 0.4);
+    }
+  }
+
+  .ripple {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ripple::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(174, 200, 255, 0.6);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: ripple-animation 0.6s ease-out;
+  }
+
+  @keyframes ripple-animation {
+    to {
+      width: 300px;
+      height: 300px;
+      opacity: 0;
+    }
+  }
+
+  .float-in {
+    animation: float-in 0.5s ease-out;
+  }
+
+  @keyframes float-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

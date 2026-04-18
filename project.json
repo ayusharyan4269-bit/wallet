@@ -1,0 +1,27 @@
+{
+  "overview": "A high-end, futuristic Web3 wallet UI with dark cyberpunk aesthetics, glassmorphism cards, neon glow accents, and smooth animations. Includes Overview, Send, Receive, Activity, and Settings screens backed by mock wallet data.",
+  "features": [
+    "Animated balance display with ETH and USD equivalent",
+    "Glassmorphism cards with glowing neon borders and hover tilt",
+    "Sidebar navigation with glowing active indicator",
+    "Send form with validation, ripple effects, and success modal",
+    "Receive screen with animated wallet card and ripple copy animation",
+    "Transaction activity feed with fade-in animations",
+    "Settings with dark/light mode toggle and network switch",
+    "Toast notifications for all interactions",
+    "Particle/gradient animated background",
+    "Page transitions with Framer Motion"
+  ],
+  "category": "finance",
+  "tags": [
+    "web3",
+    "wallet",
+    "crypto",
+    "dashboard",
+    "cyberpunk",
+    "glassmorphism",
+    "dark-theme",
+    "animations"
+  ],
+  "last_updated": "2026-04-18T00:36:51.826Z"
+}
